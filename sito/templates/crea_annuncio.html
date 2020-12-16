@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Crea Annuncio - SetFlex
+{% endblock %}
+
+{% block content %}
+
+  <div class="uk-margin-top">
+
+<form class="uk-form-horizontal uk-margin" action="/crea/annuncio" method="post">
+
+<div class="uk-margin">
+      <label class="uk-form-label">Titolo</label>
+      <div class="uk-form-controls">
+        {{form.titolo}}
+      </div>
+    </div>
+
+
+<div class="uk-margin">
+      <label class="uk-form-label">Descrizione</label>
+      <div class="uk-form-controls">
+        {{form.descrizione}}
+      </div>
+    </div>
+
+
+
+<div class="uk-margin">
+      <label class="uk-form-label">Link</label>
+      <div class="uk-form-controls">
+        {{form.link}}
+      </div>
+    </div>
+    <input type="submit" method="post" name="Invia" class="uk-button uk-button-primary">
+</form>
+
+</div>
+
+{% endblock %}

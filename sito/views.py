@@ -44,6 +44,12 @@ class CercaCorso(ListView):
         qs = super().get_queryset()
         return qs.filter(nome__icontains=self.request.GET.get("q"))
 
+class CreaAnnuncio(CreateView):
+    template_name = "crea_annuncio.html"
+    form_class = CreaAnnuncioForm
+    success_url = "/"
+    def form_valid(self, form):
+        pass
 
 class CreaCorso(CreateView):
     template_name = "crea_corso.html"

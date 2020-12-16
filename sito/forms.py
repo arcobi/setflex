@@ -29,3 +29,17 @@ class CreaCorsoForm(forms.ModelForm):
         labels = {
             "disponibilita_primi": "disponibilità primi"
         }
+
+class CreaAnnuncioForm(forms.ModelForm):
+    class Meta:
+        model = Annuncio
+        fields = (
+            'titolo',
+            'descrizione',
+            'link'
+        )
+        widgets = {
+            'titolo': forms.TextInput(attrs={'placeholder': 'titolo dell\'annuncio', 'class': 'uk-input'}),
+            'descrizione': forms.TextInput(attrs={'rows': '5', 'placeholder': 'contenuto (facoltativo)', 'class': 'uk-textarea'}),
+            'link': forms.TextInput(attrs={'placeholder': 'eventuale url (facoltativo)', 'class': 'uk-input'}),
+        }

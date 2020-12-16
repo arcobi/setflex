@@ -28,4 +28,5 @@ urlpatterns = [
     path('amministrazione/iscrivi/<int:fascia>', staff_member_required(views.AmministrazioneIscriviStudenteMenu.as_view())),
     path('amministrazione/iscrivi/corso/<int:pk>/<int:fascia>', staff_member_required(views.AmministrazioneIscriviStudente.as_view())),
     path('info', views.Info.as_view()),
+    path('crea/annuncio', views.CreaAnnuncio.as_view()),
 ]

@@ -27,7 +27,7 @@ class Fascia(models.Model):
 
     def save(self, *args, **kwargs):
         super(Fascia, self).save(*args, **kwargs)
-        statistica = Statistiche.objects.get_or_create(fascia=self)
+        
 
 
     def __str__(self):
@@ -174,3 +174,14 @@ class AppelloSingolo(models.Model):
     studente = models.ForeignKey(Studente, on_delete=models.CASCADE)
     presente = models.BooleanField(default=True)
     appello = models.ForeignKey(Appello, on_delete=models.CASCADE)
+
+
+class Annuncio(models.Model):
+    corso = models.ForeignKey(Corso, on_delete=models.CASCADE, blank=True)
+    creatore = models.ForeignKey(Studente, on_delete=models.CASCADE, blank=True)
+    titolo = models.CharField(max_length=200)
+    descrizione = models.TextField(max_length=1000, null=True)
+    link = models.URLField(max_length=500, null=True)
+
+    def __str__(self):
+        return self.titolo

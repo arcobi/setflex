@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="uk-position-center">
+<h3 class="uk-padding">Tempo mancante all'apertura delle iscrizioni</h3>
+<div uk-countdown="date: 2020-01-20T12:00:00+01:00" class="uk-grid uk-child-width-auto uk-margin-auto">
+  <div>
+    <span class="uk-countdown-number uk-countdown-days"></span>
+    <div class="uk-countdown-label">Giorni</div>
+  </div>
+  <span class="uk-countdown-separator">-</span>
+  <div>
+    <span class="uk-countdown-number uk-countdown-hours"></span>
+    <div class="uk-countdown-label">Ore</div>
+  </div>
+  <span class="uk-countdown-separator">:</span>
+  <div>
+    <span class="uk-countdown-number uk-countdown-minutes"></span>
+    <div class="uk-countdown-label">Minuti</div>
+  </div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {{object.nome}} - SetFlex
+{% endblock %}
+
+{% block content %}
+<br>
+{% if corso.pieno %}
+<div class="uk-alert-danger" uk-alert>
+  <a class="uk-alert-close" uk-close></a>
+  <p>Questo corso è pieno, quindi non potrai iscriverti!</p>
+</div>
+
+{% endif %}
+{% if message %}
+  {% if message == "fasce_piene" %}
+  <script type="text/javascript">
+    UIkit.notification({
+      message: "Sei già iscritto ad altri a corsi durante le fasce occupate da questo corso.",
+      status: "danger",
+      timeout: 5000,
+    })
+  </script>
+  {% elif message == "corso_pieno" %}
+  <script type="text/javascript">
+    UIkit.notification({
+      message: "Questo corso è pieno",
+      status: "danger",
+      timeout: 5000,
+    })
+  </script>
+  {% endif %}
+{% endif %}
+  <h3>{{object.nome}}</h3>
+  <p>{{object.descrizione}}</p>
+  <p>
+  {% for studente in object.tenenti.all %}
+    {{studente.nome}} {{studente.classe}} {{studente.sezione}}
+  {% endfor %}
+  {% if object.esperti_esterni %}
+    {{object.esperti_esterni}}
+  {% endif %}
+  </p>
+  <p>Iscritti al corso: {{object.iscritti}}</p>
+  <table class="uk-table">
+    <thead>
+      <th>Fascia</th>
+      <th>I</th>
+      <th>II</th>
+      <th>III</th>
+    </thead>
+    <tbody>
+      {% for fascia in fasce %}
+        {% cycle "<tr><td>" "" "" %}
+        {% cycle fascia.giorno "" "" %}
+        {% cycle "</td>" "" ""%}
+        {% if fascia in object.fasce.all %}
+          <td>✅</td>
+        {% else %}
+          <td>❌</td>
+        {% endif %}
+      {% cycle "" "" "</tr>" %}
+      {% endfor %}
+    </tbody>
+  </table>
+  <a class="uk-button uk-button-primary" href="/iscrivi/{{object.id}}">Iscriviti</a>
+{% endblock %}

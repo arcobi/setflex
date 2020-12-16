@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Lista Corsi - SetFlex
+{% endblock %}
+
+{% block content %}
+<br>
+  {% for corso in object_list %}
+    <div class="uk-card uk-card-hover">
+      <div class="uk-padding">
+        <h3 class="uk-card-title">{{corso.nome}}</h3>
+        <p>{{corso.descrizione}}</p>
+        <p>
+        {% for studente in corso.tenenti.all %}
+          {{studente.nome}} {{studente.classe}} {{studente.sezione}}
+        {% endfor %}
+        </p>
+        <a href="/corso/{{corso.id}}" class="uk-button uk-button-primary">Dettagli</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>Non sono stati trovati corsi che rispettano i tuoi parametri di ricerca.</p>
+  {% endfor %}
+  {% if is_paginated %}
+    <ul class="uk-pagination uk-flex-center" uk-margin>
+      {% if page_obj.has_previous %}
+        <li><a href="/corsi/f/{{fascia}}?page={{page_obj.previous_page_number}}"><span uk-pagination-previous></span></a></li>
+      {% endif %}
+      {% for i in page_obj.paginator.page_range %}
+        {% if i == page_obj.number %}
+          <li class="uk-active"><a href="/corsi/f/{{fascia}}?page={{i}}">{{i}}</a></li>
+        {% else %}
+          <li><a href="/corsi/f/{{fascia}}?page={{i}}">{{i}}</a></li>
+        {% endif %}
+      {% endfor %}
+      {% if page_obj.has_next %}
+        <li><a href="/corsi/f/{{fascia}}?page={{page_obj.next_page_number}}"><span uk-pagination-next></span></a></li>
+      {% endif %}
+    </ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,5 @@
+<form method="post" action="/aggiungi/studente">
+  {% csrf_token %}
+{{form.as_p}}
+<input type="submit" name="crea" value="submit">
+</form>

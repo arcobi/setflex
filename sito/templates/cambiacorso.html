@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{%  load reminder %}
+
+{% block content %}
+
+<h3>Corsi di {{studente}}</h3>
+
+<table class="uk-table uk-table-justify uk-table-divider uk-table-responsive">
+  <thead>
+    <tr>
+      <th class="uk-width-small">Fasce</th>
+      <th>8:00-10:00</th>
+      <th>10:00-11:55</th>
+      <th>11:55-13:45</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for fascia in fasce %}
+
+      {% if forloop.counter0|reminder:3 == 0 %}
+        <tr><td>{{fascia.giorno}}</td>
+      {% endif %}
+      <td>
+        {% with response=appelli|appelli_fascia:fascia %}
+        {% if response == "False" %}
+          <a class="uk-button uk-button-default">❌</a>
+        {% else %}
+          {{response.appello.corso.nome}}<a href="/amministrazione/disiscrivi/{{response.appello.corso.id}}/{{fascia.indice}}?q={{studente}}" class="uk-button uk-button-default uk-button-small">🗑</a>
+        {% endif %}
+        {% endwith %}
+      </td>
+      {% if forloop.counter0|reminder:3 == 2 %}
+      </tr>
+      {% endif %}
+
+    {% endfor %}
+  </tbody>
+
+</table>
+<br>
+<h3>Iscrivi per una fascia singola</h3>
+
+<div class="uk-grid-small uk-child-width-expand@s uk-text-center" uk-grid>
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a class="uk-button uk-button-default" href="/amministrazione/iscrivi/1?q={{studente}}">Martedì <br> 8:00-10:00</a></div>
+    </div>
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a class="uk-button uk-button-default" href="/amministrazione/iscrivi/2?q={{studente}}">Martedì <br> 10:00-11:55</a></div>
+    </div>
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a class="uk-button uk-button-default" href="/amministrazione/iscrivi/3?q={{studente}}">Martedì <br> 11:55-13:45</a></div>
+    </div>
+</div>
+<div class="uk-grid-small uk-child-width-expand@s uk-text-center" uk-grid>
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a class="uk-button uk-button-default" href="/amministrazione/iscrivi/4?q={{studente}}">Giovedì <br> 8:00-10:00</a></div>
+    </div>
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a class="uk-button uk-button-default" href="/amministrazione/iscrivi/5?q={{studente}}">Giovedì <br> 10:00-11:55</a></div>
+    </div>
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a class="uk-button uk-button-default" href="/amministrazione/iscrivi/6?q={{studente}}">Giovedì <br> 11:55-13:45</a></div>
+    </div>
+</div>
+<div class="uk-grid-small uk-child-width-expand@s uk-text-center" uk-grid>
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a class="uk-button uk-button-default" href="/amministrazione/iscrivi/7?q={{studente}}">Venerdì <br> 8:00-10:00</a></div>
+    </div>
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a class="uk-button uk-button-default" href="/amministrazione/iscrivi/8?q={{studente}}">Venerdì <br> 10:00-11:55</a></div>
+    </div>
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a class="uk-button uk-button-default" href="/amministrazione/iscrivi/9?q={{studente}}">Venerdì <br> 11:55-13:45</a></div>
+    </div>
+</div>
+
+{% endblock %}

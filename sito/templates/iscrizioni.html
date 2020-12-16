@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{%  load reminder %}
+
+
+{% block title %}
+  Iscrizioni - SetFlex
+{% endblock %}
+
+{% block content %}
+
+{% if message %}
+  {% if message == "success_disiscrizione" %}
+  <script type="text/javascript">
+    UIkit.notification({
+      message: "Disiscritto dal corso con successo",
+      status: "success",
+      timeout: 4000,
+    })
+  </script>
+  {% elif message == "fail_disiscrizione" %}
+  <script type="text/javascript">
+    UIkit.notification({
+      message: "Non puoi disiscriverti dai corsi che tieni",
+      status: "danger",
+      timeout: 5000,
+    })
+  </script>
+  {% elif message == "success_iscrizione" %}
+  <script type="text/javascript">
+    UIkit.notification({
+      message: "Iscritto al corso con successo",
+      status: "success",
+      timeout: 4000,
+    })
+  </script>
+  {% endif %}
+
+{% endif %}
+
+<div class="uk-margin-top">
+  <h3>Le tue iscrizioni</h3>
+  </div>
+  <table class="uk-table uk-table-justify uk-table-divider uk-table-responsive">
+    <thead>
+      <tr>
+        <th class="uk-width-small">Fasce</th>
+        <th>8:00-10:00</th>
+        <th>10:00-11:55</th>
+        <th>11:55-13:45</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for fascia in fasce %}
+
+        {% if forloop.counter0|reminder:3 == 0 %}
+          <tr><td>{{fascia.giorno}}</td>
+        {% endif %}
+        <td>
+          {% with response=corsi|corso_fascia:fascia %}
+          {% if response == "False" %}
+            <a href="/corsi/f/{{fascia.indice}}" class="uk-button uk-button-default">✏️</a>
+          {% else %}
+            {{response.nome}}<a href="/disiscrivi/{{response.id}}" class="uk-button uk-button-default uk-button-small">🗑</a>
+          {% endif %}
+          {% endwith %}
+        </td>
+        {% if forloop.counter0|reminder:3 == 2 %}
+        </tr>
+        {% endif %}
+
+      {% endfor %}
+    </tbody>
+
+  </table>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<br>
+{% for appello in appelli %}
+  {% if appello.fascia.indice == 1 %}
+    <div>
+        <div class="uk-card uk-card-default uk-card-body"><a href="/appello/{{appello.id}}">Martedì <br>8:00-10:00 <br> {{appello.corso.nome}}</a></div>
+    </div>
+  {% elif appello.fascia.indice == "f2" %}
+  <div>
+      <div class="uk-card uk-card-default uk-card-body"><a href="/appello/{{appello.id}}">Martedì <br>10:00-11:55 <br> {{appello.corso.nome}}</a></div>
+  </div>
+  {% elif appello.fascia.indice == 3 %}
+  <div>
+      <div class="uk-card uk-card-default uk-card-body"><a href="/appello/{{appello.id}}">Martedì <br>11:55-13:45 <br> {{appello.corso.nome}}</a></div>
+  </div>
+  {% elif appello.fascia.indice == 4 %}
+  <div>
+      <div class="uk-card uk-card-default uk-card-body"><a href="/appello/{{appello.id}}">Giovedì <br>8:00-10:00 <br> {{appello.corso.nome}}</a></div>
+  </div>
+  {% elif appello.fascia.indice == 5 %}
+  <div>
+      <div class="uk-card uk-card-default uk-card-body"><a href="/appello/{{appello.id}}">Giovedì <br>10:00-11:55 <br> {{appello.corso.nome}}</a></div>
+  </div>
+  {% elif appello.fascia.indice == 6 %}
+  <div>
+      <div class="uk-card uk-card-default uk-card-body"><a href="/appello/{{appello.id}}">Giovedì <br>11:55-13:45 <br> {{appello.corso.nome}}</a></div>
+  </div>
+  {% elif appello.fascia.indice == 7 %}
+  <div>
+      <div class="uk-card uk-card-default uk-card-body"><a href="/appello/{{appello.id}}">Venerdì <br>8:00-10:00 <br> {{appello.corso.nome}}</a></div>
+  </div>
+  {% elif appello.fascia.indice == 8 %}
+  <div>
+      <div class="uk-card uk-card-default uk-card-body"><a href="/appello/{{appello.id}}">Venerdì <br>10:00-11:55 <br> {{appello.corso.nome}}</a></div>
+  </div>
+  {% elif appello.fascia.indice == 9 %}
+  <div>
+      <div class="uk-card uk-card-default uk-card-body"><a href="/appello/{{appello.id}}">Venerdì <br>11:55-13:45 <br> {{appello.corso.nome}}</a></div>
+  </div>
+  {% endif %}
+  <br>
+{% endfor %}
+{% endblock %}

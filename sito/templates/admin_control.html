@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<br>
+<div>
+  <div class="uk-card uk-card-primary uk-card-hover uk-card-body uk-light">
+      <h3 class="uk-card-title">Cambia corso</h3>
+      <p>Studente -> redirect a una pagina con i suoi corsi e possibilità di cambiarli</p>
+      <form class="uk-search uk-search-default" action="/amministrazione/cambiacorso">
+        <span uk-search-icon></span>
+        <input class="uk-search-input" type="search" placeholder="username studente" name="q">
+      </form>
+
+    </div>
+</div>
+<br>
+<div>
+  <div class="uk-card uk-card-primary uk-card-hover uk-card-body uk-light">
+      <h3 class="uk-card-title">Appelli eseguiti per fasce</h3>
+      <p>Aggiornato con ajax</p>
+    </div>
+</div>
+<br>
+<div>
+  <div class="uk-card uk-card-primary uk-card-hover uk-card-body uk-light">
+      <h3 class="uk-card-title">Statistiche assenti/presenti</h3>
+      <p>Aggiornati con ajax</p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% for corso in corsi %}
+
+<div class="uk-card uk-card-hover">
+  <div class="uk-padding">
+    <h3 class="uk-card-title">{{corso.nome}}</h3>
+    <p>{{corso.descrizione}}</p>
+    <p>
+    {% for studente in corso.tenenti.all %}
+      {{studente.nome}} {{studente.classe}} {{studente.sezione}}
+    {% endfor %}
+    </p>
+    <a href="/amministrazione/iscrivi/corso/{{corso.id}}/{{fascia}}?q={{utente.utente}}" class="uk-button uk-button-primary">Scegli</a>
+  </div>
+</div>
+
+{% endfor %}
+
+{% endblock %}

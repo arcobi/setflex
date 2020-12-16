@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Home - SetFlex
+{% endblock %}
+
+{% block content %}
+<br>
+{% if message %}
+  {% if message == "success" %}
+  <script type="text/javascript">
+    UIkit.notification({
+      message: "Iscritto al corso con successo",
+      status: "success",
+      timeout: 5000,
+    })
+  </script>
+  {% elif message == "fail" %}
+  <script type="text/javascript">
+    UIkit.notification({
+      message: "Non è stato possibile iscriverti al corso",
+      status: "danger",
+      timeout: 5000,
+    })
+  </script>
+  {% endif %}
+{% endif %}
+<div class="uk-margin-top">
+    {% for corso_da_approvare in approvazioni %}
+    <div class="uk-card uk-card-default uk-card-body">
+      <div class="uk-card-title">
+        {{corso_da_approvare.corso.nome}}
+      </div>
+      <p>Fasce in cui è presente questo corso</p>
+      <p>{% for fascia in corso_da_approvare.corso.fasce.all %}
+           {{fascia.giorno}} {{fascia.orario}}{% if forloop.last == False %}<br>{% endif %}
+         {% endfor %}
+      </p>
+      <a href="/approva/{{corso_da_approvare.id}}" class="uk-button uk-button-secondary">Iscriviti</a>
+    </div>
+  {% endfor %}
+  <h3>Comunicazioni</h3>
+  {% for comunicazione in comunicazioni %}
+    <div class="uk-card uk-card-default uk-card-body uk-width-1-2@m">
+      <h3 class="uk-card-title">{{comunicazione.titolo}}</h3>
+      <p>{{comunicazione.contenuto|safe}}</p>
+    </div>
+  {% empty %}
+    <p>Non ci sono comunicazioni al momento</p>
+  {% endfor %}
+</div>
+{% endblock %}

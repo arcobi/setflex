@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% load reminder %}
+
+{% block title %}
+  Crea Corso - SetFlex
+{% endblock %}
+
+{% block content %}
+  <div class="uk-margin-top">
+    <h3>Crea un corso</h3>
+
+    <p>Benvenuto nella sezione "Crea corso". Qua è dove potrai creare un corso da
+    proporre alla settimana flessibile 2021. Inserisci nome, descrizione, un eventuale contatto
+    (sarà utile a contattarti in caso di problemi) e eventuali esperti esterni.</p>
+    <p>Seleziona poi le fasce in cui vuoi tenere il tuo corso. Se vuoi un corso progressivo,
+    cioè vuoi che ci si possa iscrivere solo per tutta la durata di esso, spunta la checkbox "progressivo";
+    altrimenti, se vuoi che ci possa iscrivere anche solo per una fascia, lasciala deselezionata.
+    Se crei un corso da una fascia e basta, lasciala deselezionata.</p>
+    <p>Inserisci infine tutti gli studenti con cui vuoi tenere il corso. Il tuo nome
+    è già inserito automaticamente e non devi immetterlo due volte. Per ogni referente, inserisci
+    il suo username, cioè il nome che ha inserito al login. Assicurati che, una volta deselezionata la casella,
+    quest'ultima sia diventata verde, e non rossa. Se diventa rossa, dovrei ricontrollare l'username.
+    Le altre caselle per gli altri referenti compariranno man mano che li inserisci, fino a un massimo di 5. Se vi sono problemi con la visualizzazione di
+    questi ultimi, ricarica la pagina. Per qualsiasi problema non esitare a contattarci.</p>
+    <p>Una volta creato il corso, ricordati che i referenti dovranno accedere al sito e confermare la loro partecipazione.</p>
+    <p>Buona creazione!</p>
+
+    {% for error in form.non_field_errors %}
+      <div class="uk-alert-danger" uk-alert>
+        {{ error }}
+      </div>
+    {% endfor %}
+  </div>
+  <form class="uk-form-horizontal uk-margin" action="/crea" method="post">
+
+    {% csrf_token %}
+    <!-- nome del corso -->
+    <div class="uk-margin">
+      <label class="uk-form-label">Nome</label>
+      <div class="uk-form-controls">
+        {{form.nome}}
+      </div>
+    </div>
+    <!-- descrizione del corso -->
+    <div class="uk-margin">
+      <label class="uk-form-label">Descrizione</label>
+      <div class="uk-form-controls">
+        {{form.descrizione}}
+      </div>
+    </div>
+    <!-- contatto dello studente -->
+    <div class="uk-margin">
+      <label class="uk-form-label">Contatto</label>
+      <div class="uk-form-controls">
+        {{form.contatto}}
+      </div>
+    </div>
+    <!-- fasce orarie in cui si svolgerà il corso -->
+    <div class="uk-margin">
+      <label class="uk-form-label">Fasce</label>
+      <div class="uk-form-controls">
+        <table class="uk-table">
+          {% for error in form.fasce.errors %}
+            <div class="uk-alert-danger" uk-alert>
+              {{error}}
+            </div>
+          {% endfor %}
+          <caption>Seleziona le fasce desiderate</caption>
+          <thead>
+            <th>Fasce:</th>
+            <th>I</th>
+            <th>II</th>
+            <th>III</th>
+          </thead>
+          {% for checkbox in form.fasce %}
+            {% if forloop.counter|reminder:3 == 1 and forloop.counter != 0 %}
+              <tr>
+                {% cycle '<td>Lunedì</td>' '<td>Martedì</td>' '<td>Venerdi</td>' %}
+              {% endif %}
+              <td>
+                {{checkbox.tag}}
+              </td>
+            {% endfor %}
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="uk-margin">
+      <label class="uk-form-label">Esperti esterni</label>
+      <div class="uk-form-controls">
+      {{form.esperti_esterni}}
+      </div>
+    </div>
+
+    <div class="uk-margin">
+      <label class="uk-form-label">Studente 1</label>
+      <div class="uk-form-controls">
+      <input class="uk-input" type="text" placeholder="{{studente.utente}}" value="{{studente.utente}}" disabled>
+      </div>
+    </div>
+
+    <div class="uk-margin studente-2">
+      <label class="uk-form-label">Studente 2</label>
+      <div class="uk-form-controls">
+        {% for error in form.tenente_2.errors %}
+          <div class="uk-alert-danger" uk-alert>
+          {{error}}
+          </div>
+        {% endfor %}
+      {{form.tenente_2}}
+      </div>
+    </div>
+
+    <div class="uk-margin tenente_form studente-3">
+      <label class="uk-form-label">Studente 3</label>
+      <div class="uk-form-controls">
+        {% for error in form.tenente_3.errors %}
+          <div class="uk-alert-danger" uk-alert>
+          {{error}}
+          </div>
+        {% endfor %}
+      {{form.tenente_3}}
+      </div>
+    </div>
+
+    <div class="uk-margin tenente_form studente-4">
+      <label class="uk-form-label">Studente 4</label>
+      <div class="uk-form-controls">
+        {% for error in form.tenente_4.errors %}
+          <div class="uk-alert-danger" uk-alert>
+          {{error}}
+          </div>
+        {% endfor %}
+      {{form.tenente_4}}
+      </div>
+    </div>
+
+    <div class="uk-margin tenente_form studente-5">
+      <label class="uk-form-label">Studente 5</label>
+      <div class="uk-form-controls">
+        {% for error in form.tenente_5.errors %}
+          <div class="uk-alert-danger" uk-alert>
+          {{error}}
+          </div>
+        {% endfor %}
+      {{form.tenente_5}}
+      </div>
+    </div>
+
+    <div class="uk-margin">
+      <label>Progressivo</label>
+        {{form.progressivo}}
+    </div>
+    <input type="submit" method="post" name="Invia" class="uk-button uk-button-primary">
+  </form>
+
+  <script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+  <script>
+    //get csrf token for ajax request
+    function getCookie(name) {
+      var cookieValue = null;
+      if (document.cookie && document.cookie != '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+          var cookie = jQuery.trim(cookies[i]);
+          if (cookie.substring(0, name.length + 1) == (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+    function csrfSafeMethod(method) {
+      return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+    }
+
+    function check_username(username, id) {
+      //aquire that esquisite cookie
+      var csrftoken = getCookie('csrftoken');
+      $.ajax({
+        beforeSend: function(xhr, settings) {
+          if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+          }
+        },
+        url: '/username_check',
+        data: {
+          'username': username
+        },
+        method: 'POST',
+        datatype: 'json',
+        success: function(r_d) {
+          if (r_d['esito'] == 'true') {
+            $(id).removeClass('uk-form-danger');
+            $(id).addClass('uk-form-success');
+          } else {
+            $(id).removeClass('uk-form-success');
+            $(id).addClass('uk-form-danger');
+          }
+        }
+      });
+    }
+    //una volta che il documento si è caricato, nascondere tutte gli input in troppo
+    $(document).ready(function() {
+      $('.tenente_form').hide()
+    });
+
+    $('#id_tenente_2').change(function() {
+      if ($('#id_tenente_2').val() != " " && $('#id_tenente_2').val() != "") {
+        var id_studente = $('#id_tenente_2').val();
+        check_username(id_studente, '#id_tenente_2');
+        $('.studente-3').show();
+      }
+    });
+    $('#id_tenente_3').change(function() {
+      if ($('#id_tenente_3').val() != " " && $('#id_tenente_3').val() != "") {
+        var id_studente = $('#id_tenente_3').val();
+        check_username(id_studente, '#id_tenente_3');
+        $('.studente-4').show();
+      }
+    });
+    $('#id_tenente_4').change(function() {
+      if ($('#id_tenente_4').val() != " " && $('#id_tenente_4').val() != "") {
+        var id_studente = $('#id_tenente_4').val();
+        check_username(id_studente, '#id_tenente_4');
+        $('.studente-5').show();
+      }
+    });
+    $('#id_tenente_5').change(function() {
+      if ($('#id_tenente_5').val() != " " && $('#id_tenente_5').val() != "") {
+        var id_studente = $('#id_tenente_5').val();
+        check_username(id_studente, '#id_tenente_5');
+      }
+    });
+  </script>
+{% endblock %}

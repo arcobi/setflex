@@ -49,7 +49,19 @@ class CreaAnnuncio(CreateView):
     form_class = CreaAnnuncioForm
     success_url = "/"
     def form_valid(self, form):
-        pass
+        response = super(CreaAnnuncio, self).form_valid(form)
+        self.object.creatore = Studente.objects.get(utente=self.request.user)
+        self.object.save()
+        return response
+
+    def get_form(self, form_class=None):
+        instance = super(CreaAnnuncio, self).get_form(form_class)
+        instance.fields["corso"].queryset = Corso.objects.filter(tenenti=Studente.objects.get(utente=self.request.user))
+        return instance
+
+    def form_invalid(self, form):
+        return super(CreaAnnuncio, self).form_invalid(form)
+
 
 class CreaCorso(CreateView):
     template_name = "crea_corso.html"

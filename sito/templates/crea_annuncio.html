@@ -8,13 +8,26 @@
 
   <div class="uk-margin-top">
 
-<form class="uk-form-horizontal uk-margin" action="/crea/annuncio" method="post">
+   {% for error in form.non_field_errors %}
+      <div class="uk-alert-danger" uk-alert>
+        {{ error }}
+      </div>
+    {% endfor %}
 
+<form class="uk-form-horizontal uk-margin" action="/crea/annuncio" method="post">
+    {% csrf_token %}
 <div class="uk-margin">
       <label class="uk-form-label">Titolo</label>
       <div class="uk-form-controls">
         {{form.titolo}}
       </div>
+      {% if form.titolo.errors %}
+      {% for error in form.titolo.errors %}
+        <div class="uk-alert uk-alert-danger uk-margin">
+          <strong>{{ error|escape }}</strong>
+        </div>
+      {% endfor %}
+    {% endif %}
     </div>
 
 
@@ -23,6 +36,27 @@
       <div class="uk-form-controls">
         {{form.descrizione}}
       </div>
+      {% if form.descrizione.errors %}
+      {% for error in form.descrizione.errors %}
+        <div class="uk-alert uk-alert-danger uk-margin">
+          <strong>{{ error|escape }}</strong>
+        </div>
+      {% endfor %}
+    {% endif %}
+    </div>
+
+    <div class="uk-margin">
+      <label class="uk-form-label">Corso</label>
+      <div class="uk-form-controls">
+        {{form.corso}}
+      </div>
+      {% if form.corso.errors %}
+      {% for error in form.corso.errors %}
+        <div class="uk-alert uk-alert-danger uk-margin">
+          <strong>{{ error|escape }}</strong>
+        </div>
+      {% endfor %}
+    {% endif %}
     </div>
 
 
@@ -32,8 +66,16 @@
       <div class="uk-form-controls">
         {{form.link}}
       </div>
+      {% if form.link.errors %}
+      {% for error in form.link.errors %}
+        <div class="uk-alert uk-alert-danger uk-margin">
+          <strong>{{ error|escape }}</strong>
+        </div>
+      {% endfor %}
+    {% endif %}
     </div>
-    <input type="submit" method="post" name="Invia" class="uk-button uk-button-primary">
+
+    <input type="submit" method="post" name="Invia" class="uk-button uk-button-primary" value="Save">
 </form>
 
 </div>

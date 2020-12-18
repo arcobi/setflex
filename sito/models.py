@@ -177,11 +177,11 @@ class AppelloSingolo(models.Model):
 
 
 class Annuncio(models.Model):
-    corso = models.ForeignKey(Corso, on_delete=models.CASCADE, blank=True)
-    creatore = models.ForeignKey(Studente, on_delete=models.CASCADE, blank=True)
+    corso = models.ForeignKey(Corso, on_delete=models.CASCADE)
+    creatore = models.ForeignKey(Studente, on_delete=models.CASCADE, blank=True, null=True)
     titolo = models.CharField(max_length=200)
-    descrizione = models.TextField(max_length=1000, null=True)
-    link = models.URLField(max_length=500, null=True)
+    descrizione = models.TextField(max_length=1000, null=True, blank=True)
+    link = models.URLField(max_length=500, null=True, blank=True)
 
     def __str__(self):
         return self.titolo

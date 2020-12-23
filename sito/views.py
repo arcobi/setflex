@@ -12,18 +12,25 @@ from django.views.generic.list import ListView
 from django.views.generic.detail import DetailView
 from django.core.paginator import Paginator
 
+from django.http import Http404
+
 class Home(View):
     def get(self, request):
+        studente = Studente.objects.get(utente=request.user)
+        is_tenente = Corso.objects.filter(tenenti=studente).count() == 0 
         corsi_da_approvare = Approvazione.objects.filter(convalida=False, studente__utente=request.user)
+        annunci = Annuncio.objects.filter(corso__in=studente.iscrizioni.all())
         message = request.GET.get("message")
-        return render(request, 'home.html', {'message': message, 'approvazioni': corsi_da_approvare, 'comunicazioni': Comunicazione.objects.all()}) #custum user model?
+        return render(request, 'home.html', {'message': message, 'approvazioni': corsi_da_approvare, 'comunicazioni': Comunicazione.objects.all(), "annunci": annunci, "is_tenente": is_tenente}) #custum user model?
 
 class Iscrizioni(View):
     def get(self, request):
-        corsi = Studente.objects.get(utente=request.user).iscrizioni.all()
+        studente = Studente.objects.get(utente=request.user)
+        corsi = studente.iscrizioni.all()
         fasce = Fascia.objects.all()
+        annunci = Annuncio.objects.filter(creatore=studente)
         message = request.GET.get("message")
-        return render(request, 'iscrizioni.html', {"corsi": corsi, "fasce": fasce, "message": message})
+        return render(request, 'iscrizioni.html', {"corsi": corsi, "fasce": fasce, "message": message, "annunci": annunci})
 
 class Corsi(ListView):
     template_name = 'lista_corsi.html'
@@ -232,3 +239,14 @@ class AmministrazioneIscriviStudente(View):
         nuovo_appello = AppelloSingolo.objects.create(studente=studente, appello=Appello.objects.get(corso=Corso.objects.get(id=int(pk)), fascia=f))
         nuovo_appello.save()
         return redirect('/amministrazione/cambiacorso?q={}'.format(studente.utente.username))
+
+class EliminaAnnuncio(DeleteView):
+    model = Annuncio
+    success_url = "/iscrizioni"
+    template_name = "annuncio_confirm_delete.html"
+
+    def get_object(self, queryset=None):
+        obj = super(EliminaAnnuncio, self).get_object()
+        if not (obj.creatore == Studente.objects.get(utente=self.request.user)):
+            raise Http404
+        return obj

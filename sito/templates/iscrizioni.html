@@ -73,4 +73,15 @@
     </tbody>
 
   </table>
+
+  {% for annuncio in annunci %}
+    <div class="uk-card uk-card-default uk-card-body uk-width-1-2@m">
+      <h3 class="uk-card-title">{{annuncio.titolo}}</h3>
+      <a class="uk-button uk-button-danger" href="/elimina/annuncio/{{annuncio.id}}">Elimina</a>
+      <p>{{annuncio.descrizione}}. {{annuncio.creatore}}</p>
+
+      <a href="{{annuncio.link}}">{{annuncio.link}}</a>
+    </div>
+    <br>
+  {% endfor %}
 {% endblock %}

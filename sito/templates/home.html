@@ -48,5 +48,24 @@
   {% empty %}
     <p>Non ci sono comunicazioni al momento</p>
   {% endfor %}
+  <br>
+  <h3>Comuncazione dei corsi</h3>
+  {% for annuncio in annunci %}
+    <div class="uk-card uk-card-default uk-card-body uk-width-1-2@m">
+      <h3 class="uk-card-title">{{annuncio.titolo}}</h3>
+
+      <p>{{annuncio.descrizione}}. {{annuncio.creatore}}</p>
+
+      <a href="{{annuncio.link}}">{{annuncio.link}}</a>
+    </div>
+    <br>
+  {% empty %}
+    <p>Non ci sono comunicazioni dai corsi al momento</p>
+    <br>
+  {% endfor %}
+  {% if is_tenente %}
+  <p>Hai creato un corso e vuoi aggiungere una tua comunicazione qui? <a href="/crea/annuncio">Clicca su questo link</a></p>
+  {% endif %}
 </div>
+
 {% endblock %}

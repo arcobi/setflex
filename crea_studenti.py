@@ -54,19 +54,22 @@ riga = 2
 
 characters =  string.digits
 
-excel_document = openpyxl.load_workbook("alunni2020.xlsx")
+excel_document = openpyxl.load_workbook("alunni2021.xlsx")
 sheet = excel_document.get_sheet_by_name("Foglio 1")
 pw = openpyxl.Workbook()
 password_sheet = pw.get_sheet_by_name('Sheet')
 
-while riga <= 1414:
+while riga <= 1416:
 
-    classe = str(sheet.cell(row=riga, column=1).value)
-    cognome = str(sheet.cell(row=riga, column=2).value)
-    nome = str(sheet.cell(row=riga, column=3).value)
+    printProgressBar(riga, 1416)
+
+    classe = int(sheet.cell(row=riga, column=3).value)
+    sezione = str(sheet.cell(row=riga, column=4).value)
+    cognome = str(sheet.cell(row=riga, column=1).value)
+    nome = str(sheet.cell(row=riga, column=2).value)
 
     password =  "".join(choice(characters) for x in range(randint(8, 8)))
-    nome_utente = cognome.split()[0] + nome.split()[0] + classe
+    nome_utente = cognome.split()[-1] + nome.split()[0] + str(classe) + sezione
 
     utente = User.objects.create_user(nome_utente, password=password)
     utente.is_staff = False
@@ -76,13 +79,13 @@ while riga <= 1414:
     password_sheet["A{}".format(riga-1)] = nome_utente
     password_sheet["B{}".format(riga-1)] = password
 
-    studente = Studente.objects.create(nome = cognome.split()[0] + nome.split()[0],
+    studente = Studente.objects.create(nome = cognome + " " + nome,
                                        utente = utente,
-                                       classe = int(classe[0]),
-                                       sezione = classe[1])
+                                       classe = classe,
+                                       sezione = sezione)
     studente.save()
     
     riga += 1
 
-
+Studente.objects.create(nome="Vincent Bossaerts", utente=User.objects.get(username="vivi"), classe=4, sezione="B")
 pw.save("Pw.xlsx")

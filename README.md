@@ -1,6 +1,6 @@
 # SetFlex
 
-Course registration and attendance platform built in Django for a student-run high school *Settimana Flessibile* (2019-2021) that i build while in highschool. It is an organizational / enrollment site for a week in italian highschool were students can organize their own courses. Other students can freely enroll in these courses, up to the course cap. Operational between 2019 and 2023 (peaking at ~810 concurrent users). Archived.
+Course registration and attendance platform built in Django for a student-run high school *Settimana Flessibile* (2019-2023) that i build while in highschool. It is an organizational / enrollment site for a week in italian highschool were students can organize their own courses. Other students can freely enroll in these courses, up to the course cap. Operational between 2019 and 2023 (peaking at ~810 concurrent users). Archived.
 
 
 ## features 

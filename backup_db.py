@@ -1,13 +1,13 @@
+import os
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.base import MIMEBase
 from email import encoders
-import time
 
-email_user = 'setflex@example.com'
-email_password = 'CHANGE_ME'
-email_send = 'setflex@example.com'
+email_user = os.environ.get('EMAIL_HOST_USER', 'setflex@example.com')
+email_password = os.environ.get('EMAIL_HOST_PASSWORD', '')
+email_send = os.environ.get('EMAIL_HOST_USER', 'setflex@example.com')
 
 subject = 'backup_db'
 
@@ -19,9 +19,8 @@ msg['Subject'] = subject
 body = 'bk db'
 msg.attach(MIMEText(body,'plain'))
 
-filename='db.sqlite3'
-attachment  = open('/home/vivi/setflex/db.sqlite3','rb')
-#attachment  = open('/Users/vivi/Code/Setflex2020/db.sqlite3','rb')
+filename = 'db.sqlite3'
+attachment = open(os.environ.get('BACKUP_DB_PATH', 'db.sqlite3'), 'rb')
 
 part = MIMEBase('application','octet-stream')
 part.set_payload((attachment).read())
